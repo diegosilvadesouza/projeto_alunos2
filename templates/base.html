@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD de Alunos</title>
+</head>
+<body>
+    <header>
+        <h1>Gestão de Alunos</h1>
+        <nav>
+            <a href="{% url 'lista_alunos' %}">Início</a> |
+            <a href="{% url 'criar_aluno' %}">Novo Aluno</a>
+        </nav>
+    </header>
+
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
